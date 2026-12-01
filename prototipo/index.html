@@ -1,0 +1,368 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Protótipo Nutri</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday (site de consultório) + work (painel)
+   IDEA o prato saudável: verde de folhas, laranja de cítricos, branco de louça
+   PICTURE prato ilustrado visto de cima, dividido em vegetais, proteína e grãos
+   COLOUR fundo branco-louça, tinta verde-escura, verde sálvia (paleta Sage do Áurea), laranja acento
+   TYPE Fraunces + Nunito Sans (fontes já usadas no Áurea)
+   LAYOUT site: título à esquerda, prato à direita; painel: menu lateral como no Áurea, conteúdo à direita */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#141b17);--card:light-dark(#ffffff,#1c2520);--ink:light-dark(#1d2b23,#e7efe9);--mut:light-dark(#56655c,#a5b4ab);--line:light-dark(#dfe5dc,#2d3a33);--pri:light-dark(#325d47,#7fbf9c);--pri-ink:light-dark(#ffffff,#0f1a14);--soft:light-dark(#e6efe6,#22322a);--acc:light-dark(#e8702a,#f39a5b);--acc-soft:light-dark(#fdebdc,#3a2a1e);--bad:light-dark(#a22f2f,#ef8a8a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,54px)}
+h2{font-size:clamp(26px,3vw,34px)}
+h3{font-size:20px}
+p{margin:0 0 1em}
+a{color:var(--pri)}
+button,input,select,textarea{font:inherit;color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--pri);background:var(--pri);color:var(--pri-ink);font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--pri)}
+.btn.sm{min-height:34px;padding:0 14px;font-size:14px}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.bad{background:transparent;color:var(--bad);border-color:var(--bad)}
+.proto{background:var(--ink);color:var(--bg);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:8px max(5vw,16px)}
+.proto a{color:inherit;font-weight:700}
+.top{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding-block:14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.logo{font-family:Fraunces,serif;font-size:22px;font-weight:600;color:var(--ink);text-decoration:none}
+.logo span{color:var(--acc)}
+.nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:600;font-size:15px}
+.nav a{color:var(--ink);text-decoration:none}
+.nav a.on{color:var(--pri);text-decoration:underline;text-underline-offset:6px}
+.notice{background:var(--acc-soft);color:var(--ink);font-size:14px;text-align:center;padding:8px 16px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero .lead{font-size:18px;color:var(--mut);max-width:34em}
+.plate{aspect-ratio:1;max-height:440px;width:100%}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:16px;margin-top:24px}
+.facts b{display:block;font-family:Fraunces,serif;font-size:20px;line-height:1.2}
+.facts span{font-size:14px;color:var(--mut)}
+.soft{background:var(--soft)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card .price{font-family:Fraunces,serif;font-size:26px;color:var(--pri)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--pri)}
+.tag.acc{background:var(--acc-soft);color:var(--acc)}
+.tag.bad{background:transparent;border:1px solid var(--bad);color:var(--bad)}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.steps div{border-top:3px solid var(--pri);padding-top:12px}
+.art{cursor:pointer;text-align:left}
+.art .thumb{height:120px;border-radius:12px;margin:-4px -4px 14px}
+.promo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--pri);color:var(--pri-ink);border-radius:20px;padding:24px 28px}
+.promo h3{color:inherit}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.meter{height:14px;border-radius:999px;background:linear-gradient(90deg,#7fb3d5 0 18.5%,#6aa86b 18.5% 50%,#e8b04a 50% 66%,#e8702a 66% 83%,#c4473a 83%);position:relative;margin:28px 0 8px}
+.meter i{position:absolute;top:-8px;width:4px;height:30px;background:var(--ink);border-radius:2px;transition:left .3s}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-size:16px}
+textarea{min-height:80px}
+.field{margin-bottom:14px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{min-height:44px;padding:6px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:left}
+.pick button.on{border-color:var(--pri);background:var(--soft);box-shadow:inset 0 0 0 1px var(--pri)}
+.pick button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.days button{min-width:68px;text-align:center;line-height:1.2}
+.days b{display:block;font-size:20px}
+.foot{background:var(--ink);color:var(--bg)}
+.foot a{color:inherit}
+.ok{border:2px solid var(--pri);border-radius:16px;padding:20px;background:var(--soft)}
+.wa{background:#e7f7dd;color:#1d2b23;border-radius:12px;padding:12px 14px;font-size:15px;white-space:pre-wrap}
+/* painel */
+.admin{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{background:var(--card);border-right:1px solid var(--line);padding:20px 14px}
+.side h4{font-size:13px;color:var(--mut);margin:18px 10px 6px;font-weight:700}
+.side a{display:flex;justify-content:space-between;padding:8px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.side a.logo{display:block}
+.side a.on{background:var(--soft);color:var(--pri)}
+.side a em{font-style:normal;background:var(--acc);color:#fff;border-radius:999px;font-size:12px;padding:0 8px}
+.main{padding:24px max(3vw,16px)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:14px;margin-bottom:20px}
+.kpis .card b{display:block;font-family:Fraunces,serif;font-size:28px;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:700;border-bottom:1px solid var(--line);padding:8px}
+td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.click{cursor:pointer}
+tr.click:hover{background:var(--soft)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tabs button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:600}
+.tabs button.on{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.fig{position:relative;height:240px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.bars{display:grid;gap:8px}
+.bars div{display:grid;grid-template-columns:5em minmax(0,1fr) 7em;gap:10px;align-items:center;font-size:14px}
+.bars s{display:block;height:14px;border-radius:4px;background:var(--pri);text-decoration:none}
+.bars s.out{background:var(--acc)}
+.meal{border-left:3px solid var(--pri);padding:4px 0 4px 14px;margin-bottom:14px}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;z-index:20}
+.hide-sm{}
+@media(max-width:900px){.hero,.tool,.grid2{grid-template-columns:minmax(0,1fr)}.grid3,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.plate{max-height:320px}.admin{grid-template-columns:minmax(0,1fr)}.side{border-right:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px;padding:10px}.side h4{display:none}.side a{padding:6px 10px}}
+@media(max-width:600px){.grid3,.steps,.row2{grid-template-columns:minmax(0,1fr)}.promo{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.hide-sm{display:none}.bars div{grid-template-columns:4em minmax(0,1fr) 6em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head><body>
+
+<div class="proto"><b>Protótipo</b><span>Dados de exemplo, nada é salvo.</span><a href="#inicio">Ver site</a><a href="#admin">Ver painel</a></div>
+<div id="app"></div>
+<div id="toast" class="toast" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const WD=['dom','seg','ter','qua','qui','sex','sáb'];
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const today=new Date();today.setHours(0,0,0,0);
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fromIso=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const fmtD=s=>{const d=fromIso(s);return WD[d.getDay()]+', '+d.getDate()+' '+MES[d.getMonth()]};
+const nextWork=(n)=>{let d=today,c=0;while(c<n){d=addD(d,1);if(d.getDay()>0&&d.getDay()<6)c++}return d};
+const prevWork=(n)=>{let d=today,c=0;while(c<n){d=addD(d,-1);if(d.getDay()>0&&d.getDay()<6)c++}return d};
+const HOURS=['08:00','09:00','10:00','11:00','14:00','15:00','16:00','17:00'];
+
+const S={
+ services:[
+  {id:'primeira',name:'Primeira consulta',min:60,price:280,desc:'Anamnese completa, avaliação corporal e plano alimentar entregue em até 3 dias.'},
+  {id:'retorno',name:'Retorno',min:45,price:180,desc:'Reavaliação das medidas, ajustes no plano e novas metas.'},
+  {id:'pacote',name:'Acompanhamento 3 meses',min:60,price:690,desc:'Primeira consulta + 2 retornos e suporte por WhatsApp entre as consultas.'}
+ ],
+ patients:[
+  {id:1,name:'Mariana Costa',phone:'(47) 99999-0101',email:'mariana@exemplo.com',birth:'1990-04-12',goal:'Emagrecimento',allergies:'Lactose',weights:[[-120,82.4],[-90,80.9],[-60,79.1],[-30,77.8],[-2,76.6]],height:1.65,waist:[94,92,90,88.5,87],anam:'Trabalha sentada, 8h/dia. Pratica caminhada 2x por semana. Belisca à tarde. Dorme 6h.'},
+  {id:2,name:'Rafael Souza',phone:'(47) 99999-0202',email:'rafael@exemplo.com',birth:'1996-09-03',goal:'Ganho de massa',allergies:'Nenhuma',weights:[[-75,71.0],[-45,72.2],[-15,73.5]],height:1.80,waist:[80,80.5,81],anam:'Musculação 5x por semana. Pouca fome pela manhã. Usa whey.'},
+  {id:3,name:'Beatriz Lima',phone:'(47) 99999-0303',email:'bia@exemplo.com',birth:'1985-01-25',goal:'Gestação',allergies:'Camarão',weights:[[-40,63.0],[-10,64.8]],height:1.62,waist:[0,0],anam:'Gestante de 20 semanas. Enjoos pela manhã. Ferro baixo no último exame.'},
+  {id:4,name:'Carlos Mendes',phone:'(47) 99999-0404',email:'carlos@exemplo.com',birth:'1972-07-18',goal:'Controle de glicemia',allergies:'Nenhuma',weights:[[-20,95.2]],height:1.75,waist:[104],anam:'Pré-diabetes (glicemia de jejum 112). Janta tarde. Refrigerante diário.'}
+ ],
+ bookings:[],
+ finance:[],
+ promos:[{title:'Janeiro em movimento',text:'Pacote de 3 meses com bioimpedância inclusa em todas as consultas.',until:'31/01',on:true}],
+ notice:'Atendimento online por videochamada para todo o Brasil.',
+ nextId:5,bk:1,fin:1
+};
+const pick=(arr,i)=>arr[i%arr.length];
+// agendamentos de exemplo
+[[0,'09:00',1,'retorno','confirmed','presencial'],[0,'14:00',2,'retorno','confirmed','online'],[0,'16:00',4,'primeira','confirmed','presencial'],[1,'10:00',3,'retorno','pending','online'],[2,'08:00',1,'retorno','pending','presencial'],[3,'15:00',2,'pacote','confirmed','presencial']].forEach(([d,t,p,s,st,m])=>{
+ const day=d===0?(today.getDay()%6===0?nextWork(1):today):nextWork(d);
+ S.bookings.push({id:S.bk++,date:iso(day),time:t,pid:p,svc:s,status:st,mode:m,paid:false});
+});
+[[3,'10:00',1,'retorno'],[6,'14:00',2,'retorno'],[9,'09:00',3,'primeira'],[12,'16:00',4,'primeira'],[15,'11:00',1,'retorno']].forEach(([d,t,p,s])=>S.bookings.push({id:S.bk++,date:iso(prevWork(d)),time:t,pid:p,svc:s,status:'done',mode:'presencial',paid:true}));
+// financeiro de exemplo: 6 meses
+for(let m=5;m>=0;m--){
+ const base=new Date(today.getFullYear(),today.getMonth()-m,5);
+ const n=m===0?4:9+((m*7)%5);
+ for(let i=0;i<n;i++){const s=pick(S.services,i+m);S.finance.push({id:S.fin++,date:iso(addD(base,i*2)),type:'in',cat:'Consultas',desc:s.name,value:s.price,method:pick(['Pix','Cartão','Pix','Dinheiro'],i)})}
+ [['Aluguel da sala',1400],['Sistema e site',89],['Contador',350]].forEach(([d,v],j)=>S.finance.push({id:S.fin++,date:iso(addD(base,j+1)),type:'out',cat:d==='Aluguel da sala'?'Aluguel':'Serviços',desc:d,value:v,method:'Boleto'}));
+}
+const svc=id=>S.services.find(s=>s.id===id);
+const pat=id=>S.patients.find(p=>p.id===id);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)};
+
+const ARTS=[
+ {id:'prato',cat:'Alimentação saudável',title:'Como montar um prato equilibrado',min:4,color:'#6aa86b',body:['Metade do prato com vegetais variados, de preferência de cores diferentes. Eles trazem fibras, vitaminas e saciedade com poucas calorias.','Um quarto com proteína: carnes magras, ovos, peixe, frango ou leguminosas como feijão, lentilha e grão-de-bico.','O outro quarto com carboidratos, de preferência integrais: arroz integral, batata, mandioca, quinoa.','Uma fonte de gordura boa em pequena quantidade (azeite, abacate, castanhas) completa a refeição.']},
+ {id:'agua',cat:'Hábitos',title:'Quanta água beber por dia?',min:3,color:'#7fb3d5',body:['Uma referência prática é cerca de 35 ml por quilo de peso corporal por dia para adultos saudáveis.','Calor, treino e febre aumentam a necessidade. Gestantes e lactantes também precisam de mais.','A cor da urina é um bom sinal: amarelo-claro indica boa hidratação.']},
+ {id:'aveia',cat:'Receitas',title:'Panqueca de aveia e banana',min:2,color:'#e8b04a',body:['Ingredientes: 1 banana madura, 1 ovo, 3 colheres de sopa de aveia em flocos e canela a gosto.','Amasse a banana, misture o ovo e a aveia. Doure em frigideira antiaderente, 2 minutos de cada lado.','Rende 2 panquecas. Aproximadamente 250 kcal, 10 g de proteína e 5 g de fibras.']},
+ {id:'mitos',cat:'Mitos e verdades',title:'Comer à noite engorda?',min:3,color:'#c4473a',body:['O que pesa mais é o total do dia, não o horário isolado.','Jantares muito pesados atrapalham o sono, e dormir mal aumenta a fome no dia seguinte.','Prefira uma refeição leve até 2 horas antes de deitar.']}
+];
+
+/* ---------- site público ---------- */
+function header(on){
+ return `${S.notice?`<div class="notice">${esc(S.notice)}</div>`:''}<header class="band top" style="padding-block:14px"><a class="logo" href="#inicio">Nutri<span>.</span>Clara</a><nav class="nav">${[['inicio','Início'],['conteudo','Conteúdo'],['agendar','Agendar']].map(([h,l])=>`<a href="#${h}" class="${on===h?'on':''}">${l}</a>`).join('')}</nav><a class="btn sm" href="#agendar">Agendar consulta</a></header>`;
+}
+function footer(){
+ return `<footer class="band foot"><div class="wrap grid3"><div><div class="logo" style="color:inherit">Nutri.Clara</div><p class="small">Nutricionista · CRN de exemplo</p></div><div class="small"><b>Atendimento</b><br>Seg a sex, 8h às 18h<br>Rua das Palmeiras, 100, Centro<br>Presencial e online</div><div class="small"><b>Contato</b><br>WhatsApp (47) 99999-0000<br>contato@exemplo.com<br>Instagram @nutriclara<br><a href="#admin">Área administrativa</a></div></div></footer>`;
+}
+const PLATE=`<svg class="plate" viewBox="0 0 400 400" role="img" aria-label="Prato dividido: metade vegetais, um quarto proteína, um quarto carboidratos">
+<circle cx="200" cy="208" r="186" fill="#000" opacity=".08"/><circle cx="200" cy="200" r="186" fill="#fff" stroke="#e3e6df" stroke-width="2"/><circle cx="200" cy="200" r="150" fill="#f6f7f2"/>
+<path d="M200 200 L200 50 A150 150 0 0 0 200 350 Z" fill="#cfe6c4"/>
+<g fill="#4f8f52">${[[150,90],[175,140],[110,155],[165,205],[80,180],[140,225],[175,265],[105,290],[160,315],[80,250],[125,110],[180,180]].map(([x,y],i)=>`<ellipse cx="0" cy="0" rx="17" ry="8" transform="translate(${x} ${y}) rotate(${i*41})" opacity="${i%2?0.85:1}"/>`).join('')}</g>
+<g>${[[120,120,'#e8702a'],[95,200,'#c4473a'],[130,270,'#e8702a'],[150,175,'#c4473a'],[110,240,'#f2c14e']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="13" fill="${c}"/><circle cx="${x-4}" cy="${y-4}" r="4" fill="#fff" opacity=".45"/>`).join('')}</g>
+<path d="M200 200 L200 50 A150 150 0 0 1 350 200 Z" fill="#f3e3c6"/>
+<g fill="#fffaf0" stroke="#e2cfa8">${[...Array(22)].map((_,i)=>`<ellipse cx="${232+(i*37)%100}" cy="${90+(i*53)%95}" rx="7" ry="3.5" transform="rotate(${i*29} ${232+(i*37)%100} ${90+(i*53)%95})"/>`).join('')}</g>
+<path d="M200 200 L350 200 A150 150 0 0 1 200 350 Z" fill="#f1d3c2"/>
+<path d="M232 236 q40 -22 90 6 q-6 44 -52 56 q-44 -10 -38 -62z" fill="#b5653f"/><path d="M246 248 q30 -12 62 4" stroke="#8c4a2c" stroke-width="4" fill="none"/><path d="M244 266 q30 -10 58 6" stroke="#8c4a2c" stroke-width="4" fill="none"/>
+<line x1="200" y1="50" x2="200" y2="350" stroke="#fff" stroke-width="4"/><line x1="200" y1="200" x2="350" y2="200" stroke="#fff" stroke-width="4"/>
+<g font-family="Nunito Sans,sans-serif" font-size="15" font-weight="700" fill="#1d2b23" style="paint-order:stroke;stroke:#fff;stroke-width:4px"><text x="110" y="335" text-anchor="middle">Vegetais ½</text><text x="285" y="72" text-anchor="middle">Grãos ¼</text><text x="285" y="338" text-anchor="middle">Proteína ¼</text></g></svg>`;
+
+function home(){
+ const promo=S.promos.find(p=>p.on);
+ return header('inicio')+`
+<section class="band"><div class="wrap hero"><div><h1>Comer bem, sem dieta da moda</h1><p class="lead">Acompanhamento nutricional com plano alimentar feito para a sua rotina, presencial em Joinville ou online.</p><p><a class="btn" href="#agendar">Agendar consulta</a> <a class="btn ghost" href="#conteudo">Ler conteúdos</a></p>
+<div class="facts"><div><b>Presencial e online</b><span>videochamada pelo Google Meet</span></div><div><b>Plano em 3 dias</b><span>enviado em PDF e no WhatsApp</span></div><div><b>Retorno incluso</b><span>no acompanhamento de 3 meses</span></div></div></div><div>${PLATE}</div></div></section>
+<section class="band soft"><div class="wrap grid2" style="align-items:center"><div><h2>Sobre a nutricionista</h2><p>Nutricionista clínica com foco em reeducação alimentar, saúde da mulher e controle de glicemia. Atende adultos, gestantes e atletas amadores.</p><p class="mut small">Texto, foto, formação e CRN são editados no painel, em Site → Textos e fotos.</p></div><div class="grid2">${['Emagrecimento','Nutrição esportiva','Gestação','Diabetes e glicemia'].map(e=>`<div class="card"><b>${e}</b></div>`).join('')}</div></div></section>
+<section class="band"><div class="wrap"><h2>Como funciona</h2><div class="steps">${[['Agende','Escolha o dia, o horário e se prefere presencial ou online.'],['Questionário','Você recebe um link para contar sua rotina antes da consulta.'],['Consulta','Avaliação corporal, conversa sobre hábitos e metas.'],['Plano','Plano alimentar e lista de compras em até 3 dias.']].map(([t,d])=>`<div><h3>${t}</h3><p class="small mut">${d}</p></div>`).join('')}</div></div></section>
+<section class="band soft"><div class="wrap"><h2>Consultas</h2><div class="grid3">${S.services.map(s=>`<div class="card"><h3>${esc(s.name)}</h3><p class="small mut">${esc(s.desc)}</p><div class="price">${brl(s.price)}</div><p class="small mut">${s.min} min</p><a class="btn sm" href="#agendar/${s.id}">Agendar</a></div>`).join('')}</div></div></section>
+${promo?`<section class="band"><div class="wrap promo"><div><h3>${esc(promo.title)}</h3><p style="margin:0">${esc(promo.text)} Válido até ${esc(promo.until)}.</p></div><a class="btn acc" href="#agendar/pacote">Quero o pacote</a></div></section>`:''}
+<section class="band"><div class="wrap"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:end"><h2>Do blog</h2><a href="#conteudo">Ver todos</a></div><div class="grid3">${ARTS.slice(0,3).map(artCard).join('')}</div></div></section>
+${imcTool()}
+<section class="band soft"><div class="wrap"><h2>Perguntas frequentes</h2>${[['Atende por convênio?','Não, mas você recebe recibo para pedir reembolso ao seu plano.'],['Como é a consulta online?','Pelo Google Meet, com o mesmo tempo da presencial. As medidas são orientadas por vídeo.'],['Posso remarcar?','Sim, até 24 horas antes, pelo WhatsApp.']].map(([q,a])=>`<details class="card" style="margin-bottom:10px"><summary><b>${q}</b></summary><p style="margin:10px 0 0">${a}</p></details>`).join('')}</div></section>`+footer();
+}
+function artCard(a){return `<button class="card art" data-art="${a.id}"><div class="thumb" style="background:${a.color}"></div><span class="tag">${a.cat}</span><h3 style="margin-top:8px">${a.title}</h3><span class="small mut">${a.min} min de leitura</span></button>`}
+function imcTool(){
+ return `<section class="band"><div class="wrap tool"><div><h2>Calculadoras rápidas</h2><p class="mut">Ponto de partida para conversar na consulta, não substituem a avaliação.</p><div class="row2"><div class="field"><label for="imc-p">Peso (kg)</label><input id="imc-p" type="number" value="72" step="0.1"></div><div class="field"><label for="imc-a">Altura (cm)</label><input id="imc-a" type="number" value="168"></div></div></div><div class="card"><div class="small mut">Seu IMC</div><div id="imc-v" style="font-family:Fraunces,serif;font-size:48px;line-height:1"></div><div id="imc-c" class="small"></div><div class="meter"><i id="imc-m"></i></div><div class="small mut" style="display:flex;justify-content:space-between"><span>15</span><span>18,5</span><span>25</span><span>30</span><span>40</span></div><p class="small" style="margin:14px 0 0">Água recomendada: <b id="agua-v"></b> por dia (35 ml/kg)</p></div></div></section>`;
+}
+function bindImc(){
+ const p=$('#imc-p'),a=$('#imc-a');if(!p)return;
+ const up=()=>{const kg=+p.value,m=+a.value/100;if(!kg||!m)return;const v=kg/m/m;$('#imc-v').textContent=v.toFixed(1).replace('.',',');
+ $('#imc-c').textContent=v<18.5?'Abaixo do peso':v<25?'Peso adequado':v<30?'Sobrepeso':v<35?'Obesidade grau I':'Obesidade grau II ou mais';
+ $('#imc-m').style.left=Math.min(100,Math.max(0,(v-15)/(40-15)*100))+'%';$('#agua-v').textContent=(kg*0.035).toFixed(1).replace('.',',')+' litros'};
+ p.oninput=a.oninput=up;up();
+}
+function conteudo(id){
+ const a=ARTS.find(x=>x.id===id);
+ if(a)return header('conteudo')+`<article class="band"><div class="wrap" style="max-width:720px"><a href="#conteudo">← Conteúdos</a><div style="height:160px;border-radius:16px;background:${a.color};margin:16px 0"></div><span class="tag">${a.cat}</span><h1 style="margin-top:10px">${a.title}</h1>${a.body.map(p=>`<p>${p}</p>`).join('')}<div class="ok" style="margin-top:24px"><b>Quer um plano feito para você?</b><p class="small" style="margin:6px 0 12px">Na consulta a gente ajusta isso à sua rotina.</p><a class="btn sm" href="#agendar">Agendar consulta</a></div></div></article>`+footer();
+ return header('conteudo')+`<section class="band"><div class="wrap"><h1>Conteúdo</h1><p class="mut">Artigos, receitas e mitos e verdades, escritos pela nutricionista e publicados pelo painel.</p><div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(15em,1fr))">${ARTS.map(artCard).join('')}</div></div></section>
+<section class="band soft"><div class="wrap grid2" style="align-items:center"><div><h2>Guia grátis: lista de compras saudável</h2><p class="mut">Receba o PDF por e-mail. Os contatos aparecem no painel para campanhas.</p></div><form id="lead" class="row2"><input id="lead-e" type="email" required placeholder="Seu e-mail" aria-label="Seu e-mail"><button class="btn">Receber o guia</button></form></div></section>`+imcTool()+footer();
+}
+
+/* agendamento */
+let BK={svc:'primeira',mode:'presencial',date:null,time:null,done:null};
+function taken(date){return S.bookings.filter(b=>b.date===date&&b.status!=='cancelled').map(b=>b.time)}
+function agendar(pre){
+ if(pre&&svc(pre))BK.svc=pre;
+ if(BK.done){const b=BK.done,p=pat(b.pid),s=svc(b.svc);return header('agendar')+`<section class="band"><div class="wrap" style="max-width:720px"><div class="ok"><h2>Pedido enviado</h2><p>${esc(s.name)}, ${b.mode}, ${fmtD(b.date)} às ${b.time}. A nutricionista confirma pelo WhatsApp.</p><p class="small mut">Mensagem pronta que abriria no WhatsApp do paciente:</p><div class="wa">Olá! Acabei de pedir uma consulta pelo site.\n${esc(s.name)} (${b.mode})\n${fmtD(b.date)} às ${b.time}\nNome: ${esc(p.name)}</div><p style="margin-top:16px"><a class="btn sm" href="#admin/agenda">Ver o pedido no painel</a> <button class="btn sm ghost" id="bk-new">Fazer outro agendamento</button></p></div></div></section>`+footer()}
+ const days=[];let d=today;while(days.length<12){d=addD(d,1);if(d.getDay()>0&&d.getDay()<6)days.push(iso(d))}
+ if(!BK.date)BK.date=days[0];
+ const tk=taken(BK.date);
+ return header('agendar')+`<section class="band"><div class="wrap grid2" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start"><div><h1>Agendar consulta</h1>
+<div class="field"><label>Tipo de consulta</label><div class="pick" id="bk-svc">${S.services.map(s=>`<button data-v="${s.id}" class="${BK.svc===s.id?'on':''}"><b>${esc(s.name)}</b><br><span class="small mut">${s.min} min · ${brl(s.price)}</span></button>`).join('')}</div></div>
+<div class="field"><label>Modalidade</label><div class="pick" id="bk-mode">${['presencial','online'].map(m=>`<button data-v="${m}" class="${BK.mode===m?'on':''}">${m==='online'?'Online (Google Meet)':'Presencial'}</button>`).join('')}</div></div>
+<div class="field"><label>Dia</label><div class="pick days" id="bk-day">${days.map(x=>{const dd=fromIso(x);return`<button data-v="${x}" class="${BK.date===x?'on':''}"><span class="small">${WD[dd.getDay()]}</span><b>${dd.getDate()}</b><span class="small">${MES[dd.getMonth()]}</span></button>`}).join('')}</div></div>
+<div class="field"><label>Horário</label><div class="pick" id="bk-time">${HOURS.map(h=>`<button data-v="${h}" ${tk.includes(h)?'disabled':''} class="${BK.time===h?'on':''}">${h}</button>`).join('')}</div><p class="small mut" style="margin-top:6px">Horários riscados já estão reservados.</p></div></div>
+<form class="card" id="bk-form"><h3>Seus dados</h3><div class="field"><label for="f-nome">Nome completo</label><input id="f-nome" required value="Ana Ferreira"></div><div class="row2"><div class="field"><label for="f-tel">WhatsApp</label><input id="f-tel" required value="(47) 99999-0505"></div><div class="field"><label for="f-nasc">Nascimento</label><input id="f-nasc" type="date" value="1993-05-20"></div></div><div class="field"><label for="f-mail">E-mail</label><input id="f-mail" type="email" value="ana@exemplo.com"></div><div class="field"><label for="f-obj">Objetivo principal</label><select id="f-obj">${['Emagrecimento','Ganho de massa','Reeducação alimentar','Gestação','Controle de glicemia','Outro'].map(o=>`<option>${o}</option>`).join('')}</select></div><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" required checked style="width:auto;min-height:0;margin-top:4px"> Autorizo o uso dos meus dados de saúde para o atendimento (LGPD).</label><div style="border-top:1px solid var(--line);margin:14px 0;padding-top:12px" class="small" id="bk-sum"></div><button class="btn" style="width:100%">Pedir agendamento</button></form></div></section>`+footer();
+}
+function bindAgendar(){
+ const sum=$('#bk-sum');if(sum){const s=svc(BK.svc);sum.innerHTML=`<b>${esc(s.name)}</b>, ${BK.mode}<br>${fmtD(BK.date)} ${BK.time?'às '+BK.time:'<span class="mut">(escolha o horário)</span>'}<br>${brl(s.price)}`}
+ [['#bk-svc','svc'],['#bk-mode','mode'],['#bk-day','date'],['#bk-time','time']].forEach(([sel,k])=>{const el=$(sel);if(el)el.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;BK[k]=b.dataset.v;if(k==='date')BK.time=null;render()}});
+ const f=$('#bk-form');if(f)f.onsubmit=e=>{e.preventDefault();if(!BK.time){toast('Escolha um horário');return}
+  let p=S.patients.find(x=>x.phone===$('#f-tel').value.trim());
+  if(!p){p={id:S.nextId++,name:$('#f-nome').value.trim(),phone:$('#f-tel').value.trim(),email:$('#f-mail').value.trim(),birth:$('#f-nasc').value,goal:$('#f-obj').value,allergies:'—',weights:[],height:0,waist:[],anam:'Questionário pré-consulta enviado, aguardando resposta.'};S.patients.push(p)}
+  const b={id:S.bk++,date:BK.date,time:BK.time,pid:p.id,svc:BK.svc,status:'pending',mode:BK.mode,paid:false};S.bookings.push(b);BK.done=b;render()};
+ const n=$('#bk-new');if(n)n.onclick=()=>{BK={svc:'primeira',mode:'presencial',date:null,time:null,done:null};render()};
+}
+
+/* ---------- painel ---------- */
+const STATUS={pending:['Solicitação','acc'],confirmed:['Confirmado',''],done:['Concluído',''],cancelled:['Cancelado','bad']};
+function shell(on,body){
+ const pend=S.bookings.filter(b=>b.status==='pending').length;
+ const g=[[null,[['admin','Início']]],['Agenda',[['admin/agenda','Agendamentos',pend],['admin/pacientes','Pacientes'],['admin/horarios','Horários e folgas']]],['Caixa',[['admin/financeiro','Financeiro'],['admin/relatorios','Relatórios']]],['Site',[['admin/site','Conteúdo e divulgação']]],['Configurações',[['admin/config','Dados e usuários']]]];
+ return `<div class="admin"><aside class="side"><a class="logo" href="#inicio" style="font-size:20px;padding:4px 10px 10px">Nutri<span style="color:var(--acc)">.</span>Clara</a>${g.map(([l,items])=>(l?`<h4>${l}</h4>`:'')+items.map(([h,t,b])=>`<a href="#${h}" class="${on===h?'on':''}">${t}${b?`<em>${b}</em>`:''}</a>`).join('')).join('')}<a href="#inicio" class="small" style="margin-top:20px;color:var(--mut)">← Ver o site</a></aside><main class="main">${body}</main></div>`;
+}
+function bkRow(b,actions=true){const p=pat(b.pid),s=svc(b.svc),[l,c]=STATUS[b.status];
+ return `<tr><td style="white-space:nowrap">${fmtD(b.date)}<br><b>${b.time}</b></td><td><a href="#admin/paciente/${p.id}">${esc(p.name)}</a><br><span class="small mut">${esc(p.phone)}</span></td><td class="hide-sm">${esc(s.name)}<br><span class="small mut">${b.mode}</span></td><td><span class="tag ${c}">${l}</span>${b.paid?' <span class="tag">Pago</span>':''}</td>${actions?`<td style="white-space:nowrap">${b.status==='pending'?`<button class="btn sm" data-act="confirm" data-id="${b.id}">Confirmar</button> <button class="btn sm bad" data-act="cancel" data-id="${b.id}">Recusar</button>`:b.status==='confirmed'?`<button class="btn sm" data-act="done" data-id="${b.id}">Concluir</button>`:b.status==='done'&&!b.paid?`<button class="btn sm acc" data-act="pay" data-id="${b.id}">Registrar pagamento</button>`:''}</td>`:''}</tr>`}
+function monthSum(off=0){const d=new Date(today.getFullYear(),today.getMonth()-off,1),k=iso(d).slice(0,7);const e=S.finance.filter(f=>f.date.startsWith(k));const i=e.filter(f=>f.type==='in').reduce((a,f)=>a+f.value,0),o=e.filter(f=>f.type==='out').reduce((a,f)=>a+f.value,0);return{k,label:MES[d.getMonth()],i,o}}
+function adminHome(){
+ const td=iso(today),todays=S.bookings.filter(b=>b.date===td&&b.status!=='cancelled').sort((a,b)=>a.time.localeCompare(b.time));
+ const pend=S.bookings.filter(b=>b.status==='pending'),m=monthSum();
+ const semRet=S.patients.filter(p=>{const last=S.bookings.filter(b=>b.pid===p.id&&b.status!=='cancelled').map(b=>b.date).sort().pop();return last&&last<iso(addD(today,-10))&&!S.bookings.some(b=>b.pid===p.id&&b.date>td)});
+ return shell('admin',`<h1 style="font-size:36px">Bom dia</h1><p class="mut">${fmtD(td)}</p>
+<div class="kpis"><div class="card"><span class="small mut">Consultas hoje</span><b>${todays.length}</b></div><div class="card"><span class="small mut">Solicitações</span><b>${pend.length}</b></div><div class="card"><span class="small mut">Entradas no mês</span><b>${brl(m.i)}</b></div><div class="card"><span class="small mut">Saldo do mês</span><b>${brl(m.i-m.o)}</b></div></div>
+<div class="grid2"><div class="card"><h3>Agenda de hoje</h3>${todays.length?`<div class="scroll"><table>${todays.map(b=>bkRow(b,false)).join('')}</table></div>`:'<p class="mut">Nenhuma consulta hoje.</p>'}</div><div class="card"><h3>Aguardando confirmação</h3>${pend.length?`<div class="scroll"><table>${pend.map(b=>bkRow(b)).join('')}</table></div>`:'<p class="mut">Tudo confirmado.</p>'}</div></div>
+<div class="card" style="margin-top:20px"><h3>Pacientes sem retorno marcado</h3>${semRet.length?semRet.map(p=>`<p class="small" style="margin:0 0 6px"><a href="#admin/paciente/${p.id}">${esc(p.name)}</a> · ${esc(p.goal)} · <span class="mut">chamar no WhatsApp ${esc(p.phone)}</span></p>`).join(''):'<p class="mut small">Todos com retorno.</p>'}</div>`);
+}
+let AG='upcoming';
+function adminAgenda(){
+ const td=iso(today);let list=S.bookings.slice();
+ if(AG==='upcoming')list=list.filter(b=>b.date>=td&&b.status!=='cancelled'&&b.status!=='done');else list=list.filter(b=>b.status===AG);
+ list.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));if(AG==='done')list.reverse();
+ return shell('admin/agenda',`<h1 style="font-size:36px">Agendamentos</h1><div class="tabs" id="ag-tabs">${[['upcoming','Próximos'],['pending','Solicitações'],['confirmed','Confirmados'],['done','Concluídos'],['cancelled','Cancelados']].map(([k,l])=>`<button data-v="${k}" class="${AG===k?'on':''}">${l}</button>`).join('')}</div><div class="card scroll"><table><thead><tr><th>Quando</th><th>Paciente</th><th class="hide-sm">Consulta</th><th>Status</th><th></th></tr></thead><tbody>${list.map(b=>bkRow(b)).join('')||'<tr><td colspan="5" class="mut">Nada por aqui.</td></tr>'}</tbody></table></div><p class="small mut">Ao confirmar, o evento vai para o Google Agenda (com link do Meet se for online) e o paciente recebe o questionário pré-consulta.</p>`);
+}
+function adminPacientes(){
+ return shell('admin/pacientes',`<div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:10px"><h1 style="font-size:36px">Pacientes</h1><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="pq" placeholder="Buscar por nome ou telefone" style="max-width:280px" aria-label="Buscar paciente"><button class="btn sm ghost" id="xl-in">Importar planilha Excel</button><button class="btn sm ghost" id="xl-out">Exportar Excel</button></div></div><p class="small mut">Importar traz os pacientes e as medidas das planilhas que ela já usa (uma linha por paciente ou por avaliação).</p><div class="card scroll"><table><thead><tr><th>Nome</th><th>Objetivo</th><th class="hide-sm">Última consulta</th><th class="num">Peso atual</th></tr></thead><tbody id="ptb">${patRows('')}</tbody></table></div>`);
+}
+function patRows(q){q=q.toLowerCase();return S.patients.filter(p=>(p.name+p.phone).toLowerCase().includes(q)).map(p=>{const last=S.bookings.filter(b=>b.pid===p.id&&b.status==='done').map(b=>b.date).sort().pop();const w=p.weights.at(-1);return`<tr class="click" data-pid="${p.id}"><td><b>${esc(p.name)}</b><br><span class="small mut">${esc(p.phone)}</span></td><td>${esc(p.goal)}</td><td class="hide-sm">${last?fmtD(last):'—'}</td><td class="num">${w?w[1].toFixed(1).replace('.',',')+' kg':'—'}</td></tr>`}).join('')}
+let PT='evolucao';
+function adminPaciente(id){
+ const p=pat(+id);if(!p)return adminPacientes();
+ const age=p.birth?Math.floor((today-fromIso(p.birth))/3.15576e10):'—';
+ const w=p.weights.at(-1),imc=w&&p.height?(w[1]/p.height/p.height).toFixed(1).replace('.',','):'—';
+ const hist=S.bookings.filter(b=>b.pid===p.id).sort((a,b)=>b.date.localeCompare(a.date));
+ let tab='';
+ if(PT==='evolucao')tab=`<div class="grid2"><div class="card"><h3>${p.weights.length>1?`Peso: ${(p.weights.at(-1)[1]-p.weights[0][1]).toFixed(1).replace('.',',')} kg desde o início`:'Peso'}</h3><div class="fig" id="wfig"></div></div><div class="card"><h3>Nova avaliação</h3><form id="av"><div class="row2"><div class="field"><label for="av-p">Peso (kg)</label><input id="av-p" type="number" step="0.1" required value="${w?(w[1]-0.6).toFixed(1):''}"></div><div class="field"><label for="av-c">Cintura (cm)</label><input id="av-c" type="number" step="0.5" value="${p.waist.at(-1)?p.waist.at(-1)-1:''}"></div></div><div class="row2"><div class="field"><label for="av-g">% gordura (bioimp.)</label><input id="av-g" type="number" step="0.1" value="31.5"></div><div class="field"><label for="av-h">Altura (m)</label><input id="av-h" type="number" step="0.01" value="${p.height||''}"></div></div><button class="btn sm">Salvar avaliação</button></form><div class="scroll" style="margin-top:14px"><table><thead><tr><th>Data</th><th class="num">Peso</th><th class="num">Cintura</th></tr></thead>${p.weights.slice().reverse().map((x,i,a)=>`<tr><td>${fmtD(iso(addD(today,x[0])))}</td><td class="num">${x[1].toFixed(1).replace('.',',')}</td><td class="num">${p.waist[a.length-1-i]||'—'}</td></tr>`).join('')}</table></div></div></div>`;
+ if(PT==='anamnese')tab=`<div class="card"><div class="row2"><div class="field"><label for="an-al">Alergias e intolerâncias</label><input id="an-al" value="${esc(p.allergies)}"></div><div class="field"><label for="an-ob">Objetivo</label><input id="an-ob" value="${esc(p.goal)}"></div></div><div class="field"><label for="an-tx">Rotina, sono, atividade física, histórico</label><textarea id="an-tx" rows="5">${esc(p.anam)}</textarea></div><button class="btn sm" id="an-save">Salvar</button><p class="small mut" style="margin-top:10px">Dado de saúde: só a nutricionista vê esta aba. Cada alteração fica registrada (LGPD).</p></div>`;
+ if(PT==='plano')tab=`<div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center"><h3 style="margin:0">Plano alimentar · ${esc(p.goal)}</h3><span><button class="btn sm ghost" id="pl-tpl">Usar modelo</button> <button class="btn sm" id="pl-pdf">Gerar PDF e enviar</button></span></div><p class="small mut">Aproximadamente 1.600 kcal · 30% proteína · 40% carboidrato · 30% gordura</p>${[['Café da manhã · 7h','2 ovos mexidos, 1 fatia de pão integral, 1 fruta, café sem açúcar'],['Lanche · 10h','1 iogurte natural com 1 colher de aveia'],['Almoço · 12h30','Metade do prato com salada e legumes, 120 g de frango, 4 colheres de arroz integral, 1 concha de feijão'],['Lanche · 16h','1 fruta e 10 castanhas'],['Jantar · 19h30','Omelete de 2 ovos com legumes e salada verde']].map(([h,t])=>`<div class="meal"><b>${h}</b><div>${t}</div></div>`).join('')}${p.allergies&&p.allergies!=='Nenhuma'&&p.allergies!=='—'?`<p class="tag acc">Atenção: ${esc(p.allergies)}</p>`:''}</div>`;
+ if(PT==='consultas')tab=`<div class="card scroll"><table><thead><tr><th>Quando</th><th>Paciente</th><th class="hide-sm">Consulta</th><th>Status</th><th></th></tr></thead>${hist.map(b=>bkRow(b)).join('')}</table></div>`;
+ return shell('admin/pacientes',`<a href="#admin/pacientes">← Pacientes</a><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:end;margin:10px 0 16px"><div><h1 style="font-size:36px;margin:0">${esc(p.name)}</h1><span class="mut">${age} anos · ${esc(p.phone)} · ${esc(p.email)}</span></div><div class="kpis" style="margin:0;grid-template-columns:repeat(3,auto)"><div class="card" style="padding:10px 16px"><span class="small mut">Peso</span><b style="font-size:22px">${w?w[1].toFixed(1).replace('.',','):'—'}</b></div><div class="card" style="padding:10px 16px"><span class="small mut">IMC</span><b style="font-size:22px">${imc}</b></div><div class="card" style="padding:10px 16px"><span class="small mut">Consultas</span><b style="font-size:22px">${hist.filter(b=>b.status==='done').length}</b></div></div></div>
+<div class="tabs" id="pt-tabs">${[['evolucao','Evolução'],['anamnese','Anamnese'],['plano','Plano alimentar'],['consultas','Consultas']].map(([k,l])=>`<button data-v="${k}" class="${PT===k?'on':''}">${l}</button>`).join('')}</div>${tab}`);
+}
+function drawWeight(p){
+ const s=$('#wfig');if(!s)return;const draw=()=>{const W=s.clientWidth,H=s.clientHeight,pts=p.weights;if(pts.length<1){s.innerHTML='<p class="mut">Sem avaliações ainda.</p>';return}
+  const L=44,R=56,T=16,B=28,ys=pts.map(x=>x[1]),lo=Math.floor(Math.min(...ys)-1),hi=Math.ceil(Math.max(...ys)+1),x0=pts[0][0],x1=Math.max(pts.at(-1)[0],x0+1);
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+  const ticks=[lo,Math.round((lo+hi)/2),hi];
+  s.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${ticks.map(t=>`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(t)+5}" text-anchor="end" font-size="13" fill="var(--mut)">${t}</text>`).join('')}<path d="M${pts.map(x=>X(x[0])+' '+Y(x[1])).join(' L')} L${X(pts.at(-1)[0])} ${H-B} L${X(x0)} ${H-B}Z" fill="var(--soft)"/><path d="M${pts.map(x=>X(x[0])+' '+Y(x[1])).join(' L')}" fill="none" stroke="var(--pri)" stroke-width="3"/>${pts.map(x=>`<circle cx="${X(x[0])}" cy="${Y(x[1])}" r="5" fill="var(--pri)"/>`).join('')}<text x="${X(pts.at(-1)[0])+8}" y="${Y(pts.at(-1)[1])+5}" font-size="14" font-weight="700" fill="var(--ink)" style="paint-order:stroke;stroke:var(--card);stroke-width:4px">${pts.at(-1)[1].toFixed(1).replace('.',',')} kg</text>${[pts[0],pts.at(-1)].map(x=>{const d=addD(today,x[0]);return`<text x="${X(x[0])}" y="${H-8}" font-size="13" fill="var(--mut)" text-anchor="${x===pts[0]?'start':'end'}">${d.getDate()} ${MES[d.getMonth()]}</text>`}).join('')}</svg>`};
+ const ro=new ResizeObserver(draw);ro.observe(s);
+}
+let FIN='all';
+function adminFin(){
+ const m=monthSum(),months=[5,4,3,2,1,0].map(monthSum),mx=Math.max(...months.map(x=>Math.max(x.i,x.o)));
+ const k=m.k;let list=S.finance.filter(f=>f.date.startsWith(k));if(FIN!=='all')list=list.filter(f=>f.type===FIN);list.sort((a,b)=>b.date.localeCompare(a.date));
+ return shell('admin/financeiro',`<h1 style="font-size:36px">Financeiro</h1>
+<div class="kpis"><div class="card"><span class="small mut">Entradas em ${m.label}</span><b>${brl(m.i)}</b></div><div class="card"><span class="small mut">Saídas em ${m.label}</span><b>${brl(m.o)}</b></div><div class="card"><span class="small mut">Saldo</span><b style="color:${m.i-m.o<0?'var(--bad)':'var(--pri)'}">${brl(m.i-m.o)}</b></div><div class="card"><span class="small mut">A receber</span><b>${brl(S.bookings.filter(b=>b.status==='done'&&!b.paid).reduce((a,b)=>a+svc(b.svc).price,0))}</b></div></div>
+<div class="grid2"><div class="card"><h3>Últimos 6 meses</h3><div class="bars">${months.map(x=>`<div><span>${x.label}</span><span><s style="width:${x.i/mx*100}%"></s><s class="out" style="width:${x.o/mx*100}%;margin-top:3px"></s></span><span class="num small" style="text-align:right">${brl(x.i-x.o)}</span></div>`).join('')}</div><p class="small mut" style="margin:10px 0 0"><span style="color:var(--pri)">■</span> entradas <span style="color:var(--acc)">■</span> saídas · coluna da direita: saldo</p></div>
+<form class="card" id="fin-f"><h3>Novo lançamento</h3><div class="row2"><div class="field"><label for="fn-t">Tipo</label><select id="fn-t"><option value="in">Entrada</option><option value="out">Saída</option></select></div><div class="field"><label for="fn-v">Valor (R$)</label><input id="fn-v" type="number" step="0.01" required value="180"></div></div><div class="field"><label for="fn-d">Descrição</label><input id="fn-d" required value="Retorno avulso"></div><div class="row2"><div class="field"><label for="fn-c">Categoria</label><select id="fn-c">${['Consultas','Pacotes','Aluguel','Serviços','Materiais','Impostos'].map(c=>`<option>${c}</option>`).join('')}</select></div><div class="field"><label for="fn-m">Forma</label><select id="fn-m">${['Pix','Cartão','Dinheiro','Boleto'].map(c=>`<option>${c}</option>`).join('')}</select></div></div><button class="btn sm">Lançar</button></form></div>
+<div class="card" style="margin-top:20px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><h3>Lançamentos de ${m.label}</h3><div class="tabs" id="fin-tabs" style="margin:0">${[['all','Todos'],['in','Entradas'],['out','Saídas']].map(([k,l])=>`<button data-v="${k}" class="${FIN===k?'on':''}">${l}</button>`).join('')}</div></div><div class="scroll"><table><thead><tr><th>Data</th><th>Descrição</th><th class="hide-sm">Categoria</th><th class="hide-sm">Forma</th><th class="num">Valor</th></tr></thead>${list.map(f=>`<tr><td style="white-space:nowrap">${fmtD(f.date)}</td><td>${esc(f.desc)}</td><td class="hide-sm">${esc(f.cat)}</td><td class="hide-sm">${esc(f.method)}</td><td class="num" style="color:${f.type==='out'?'var(--bad)':'inherit'}">${f.type==='out'?'−':''}${brl(f.value)}</td></tr>`).join('')}</table></div></div>`);
+}
+function adminSimple(on){
+ if(on==='admin/site')return shell(on,`<h1 style="font-size:36px">Conteúdo e divulgação</h1><div class="grid2"><div class="card"><h3>Aviso no topo do site</h3><div class="field"><input id="nt" value="${esc(S.notice)}" aria-label="Aviso"></div><button class="btn sm" id="nt-s">Salvar aviso</button> <button class="btn sm ghost" id="nt-x">Tirar do ar</button></div><div class="card"><h3>Promoção</h3>${S.promos.map((p,i)=>`<p><b>${esc(p.title)}</b> <span class="tag ${p.on?'':'bad'}">${p.on?'No ar':'Pausada'}</span><br><span class="small mut">${esc(p.text)} Até ${esc(p.until)}.</span></p><button class="btn sm ghost" data-promo="${i}">${p.on?'Pausar':'Ativar'}</button>`).join('')}</div></div><div class="card" style="margin-top:20px"><h3>Artigos e receitas</h3><div class="scroll"><table><thead><tr><th>Título</th><th>Categoria</th><th class="hide-sm">Status</th></tr></thead>${ARTS.map(a=>`<tr><td><a href="#conteudo/${a.id}">${a.title}</a></td><td>${a.cat}</td><td class="hide-sm"><span class="tag">Publicado</span></td></tr>`).join('')}</table></div><p class="small mut" style="margin:10px 0 0">Também vêm do Áurea: editor visual, textos e fotos, carrossel, serviços, avaliações do Google, menu e rodapé, aparência.</p></div>`);
+ const T={'admin/horarios':['Horários e folgas','Expediente semanal (seg a sex, 8h às 12h e 14h às 18h), folgas e feriados. Igual ao Áurea.'],'admin/relatorios':['Relatórios','Financeiro por período e por categoria, pacientes atendidos, exportação em CSV. Igual ao Áurea.'],'admin/config':['Dados e usuários','Dados do consultório (telefones, WhatsApp, endereço, Instagram), minha conta e usuários. Novo: perfil "secretária" que vê agenda e caixa, mas não o prontuário.']}[on];
+ return shell(on,`<h1 style="font-size:36px">${T[0]}</h1><div class="card"><p>${T[1]}</p><p class="small mut" style="margin:0">No protótipo esta tela só descreve o módulo, porque ele já existe pronto no Áurea.</p></div>`);
+}
+
+/* ---------- roteador ---------- */
+function render(){
+ const h=(location.hash||'#inicio').slice(1),[a,b,c]=h.split('/');
+ let html,after=()=>{};
+ if(a==='admin'){
+  if(!b)html=adminHome();else if(b==='agenda')html=adminAgenda();else if(b==='pacientes')html=adminPacientes();
+  else if(b==='paciente'){html=adminPaciente(c);after=()=>{if(PT==='evolucao')drawWeight(pat(+c))}}
+  else if(b==='financeiro')html=adminFin();else html=adminSimple('admin/'+b);
+ }else if(a==='conteudo'){html=conteudo(b);after=bindImc}
+ else if(a==='agendar'){html=agendar(b);after=bindAgendar}
+ else{html=home();after=bindImc}
+ $('#app').innerHTML=html;after();
+}
+document.addEventListener('click',e=>{
+ const t=e.target;
+ const art=t.closest('[data-art]');if(art){location.hash='conteudo/'+art.dataset.art;scrollTo(0,0);return}
+ const act=t.closest('[data-act]');if(act){const b=S.bookings.find(x=>x.id===+act.dataset.id),k=act.dataset.act;
+  if(k==='confirm'){b.status='confirmed';toast('Confirmado. Questionário pré-consulta enviado.')}
+  if(k==='cancel'){b.status='cancelled';toast('Pedido recusado, horário liberado.')}
+  if(k==='done'){b.status='done';toast('Consulta concluída. Sugira o retorno.')}
+  if(k==='pay'){b.paid=true;S.finance.push({id:S.fin++,date:iso(today),type:'in',cat:'Consultas',desc:svc(b.svc).name+' · '+pat(b.pid).name,value:svc(b.svc).price,method:'Pix'});toast('Pagamento lançado no financeiro.')}
+  render();return}
+ const row=t.closest('[data-pid]');if(row){location.hash='admin/paciente/'+row.dataset.pid;return}
+ const tab=t.closest('#ag-tabs button,#pt-tabs button,#fin-tabs button');if(tab){const id=tab.parentElement.id;if(id==='ag-tabs')AG=tab.dataset.v;if(id==='pt-tabs')PT=tab.dataset.v;if(id==='fin-tabs')FIN=tab.dataset.v;render();return}
+ const pr=t.closest('[data-promo]');if(pr){const p=S.promos[+pr.dataset.promo];p.on=!p.on;toast(p.on?'Promoção no ar.':'Promoção pausada.');render();return}
+ if(t.id==='nt-s'){S.notice=$('#nt').value.trim();toast('Aviso atualizado no site.');render()}
+ if(t.id==='nt-x'){S.notice='';toast('Aviso retirado.');render()}
+ if(t.id==='an-save')toast('Anamnese salva.');
+ if(t.id==='xl-in')toast('Na versão real: escolher o .xlsx, conferir as colunas e importar.');
+ if(t.id==='xl-out')toast('Na versão real: baixa pacientes e medidas em .xlsx.');
+ if(t.id==='pl-tpl')toast('Modelos: emagrecimento, ganho de massa, gestante, low carb.');
+ if(t.id==='pl-pdf')toast('PDF gerado e enviado ao paciente (simulado).');
+});
+document.addEventListener('submit',e=>{
+ if(e.target.id==='fin-f'){e.preventDefault();S.finance.push({id:S.fin++,date:iso(today),type:$('#fn-t').value,cat:$('#fn-c').value,desc:$('#fn-d').value.trim(),value:+$('#fn-v').value,method:$('#fn-m').value});toast('Lançamento salvo.');render()}
+ if(e.target.id==='av'){e.preventDefault();const p=pat(+location.hash.split('/')[2]);p.weights.push([p.weights.length?Math.max(0,p.weights.at(-1)[0])+1:0,+$('#av-p').value]);p.waist.push(+$('#av-c').value||0);if(+$('#av-h').value)p.height=+$('#av-h').value;toast('Avaliação salva.');render()}
+ if(e.target.id==='lead'){e.preventDefault();e.target.innerHTML='<p class="ok small" style="margin:0;grid-column:1/-1">Pronto! O guia seria enviado para esse e-mail.</p>'}
+});
+document.addEventListener('input',e=>{if(e.target.id==='pq')$('#ptb').innerHTML=patRows(e.target.value)});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+render();
+}
+</script>
+</body></html>

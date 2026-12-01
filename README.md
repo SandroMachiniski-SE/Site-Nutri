@@ -1,0 +1,17 @@
+# Site da nutricionista
+
+Site institucional, agendamento online e painel administrativo para uma nutricionista.
+
+- **Base técnica:** mesma stack do projeto Áurea Head Spa (`clinica-aurea`): Laravel 13, PHP 8.4, Blade + Tailwind 4 + Alpine.js, MySQL na Hostinger.
+- **Plano:** [docs/PLANO.md](docs/PLANO.md) (versão editável: https://claude.ai/artifact/2T8L9JJAKZZ3FqhaqkvPPm)
+- **Protótipo navegável:** abra `prototipo/index.html` no navegador (dados de exemplo, nada é salvo).
+
+## Decisões tomadas (01/12/2026)
+
+- Uma nutricionista só (agenda única).
+- Mesma stack e hospedagem do Áurea (Hostinger).
+- Ela organiza tudo hoje em planilhas Excel: o prontuário fica no site, com importação e exportação de Excel.
+
+## Próximo passo
+
+Fase 1: trazer o código do `clinica-aurea` para este repositório, trocar identidade visual e textos, e adaptar serviços, agendamento (presencial/online), pacientes e financeiro.
