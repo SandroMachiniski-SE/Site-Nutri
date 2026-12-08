@@ -19,3 +19,7 @@ Fase 1: trazer o código do `clinica-aurea` para este repositório, trocar ident
 ## Paleta de cores (definida em 07/12/2026)
 
 Tons de abacate: `#0E2010` (texto e fundos escuros), `#253C1B`, `#3E5B2E` (cor principal, botões), `#5B7F49`, `#83A56D` (principal no modo escuro), `#E5EDDE` (fundos suaves). Acento: marrom do caroço `#8A4A2A`.
+
+## Layout de referência (07/12/2026)
+
+A página inicial segue o template em [docs/referencias/template-home.png](docs/referencias/template-home.png): hero verde-escuro com foto, cards de serviços, seção Sobre com foto e lista, depoimentos e rodapé verde. As fotos do protótipo foram recortadas do template e são provisórias.
