@@ -7,10 +7,10 @@
 /* VOICE everyday (site de consultório) + work (painel)
    IDEA o prato saudável: verde de folhas, laranja de cítricos, branco de louça
    PICTURE prato ilustrado visto de cima, dividido em vegetais, proteína e grãos
-   COLOUR fundo branco-louça, tinta verde-escura, verde sálvia (paleta Sage do Áurea), laranja acento
+   COLOUR paleta abacate do Sandro: #0E2010 #253C1B #3E5B2E #5B7F49 #83A56D #E5EDDE, acento marrom do caroço
    TYPE Fraunces + Nunito Sans (fontes já usadas no Áurea)
    LAYOUT site: título à esquerda, prato à direita; painel: menu lateral como no Áurea, conteúdo à direita */
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#141b17);--card:light-dark(#ffffff,#1c2520);--ink:light-dark(#1d2b23,#e7efe9);--mut:light-dark(#56655c,#a5b4ab);--line:light-dark(#dfe5dc,#2d3a33);--pri:light-dark(#325d47,#7fbf9c);--pri-ink:light-dark(#ffffff,#0f1a14);--soft:light-dark(#e6efe6,#22322a);--acc:light-dark(#e8702a,#f39a5b);--acc-soft:light-dark(#fdebdc,#3a2a1e);--bad:light-dark(#a22f2f,#ef8a8a)}
+:root{color-scheme:light dark;--bg:light-dark(#f8fbf4,#0e2010);--card:light-dark(#ffffff,#15291a);--ink:light-dark(#0e2010,#e5edde);--mut:light-dark(#3e5b2e,#a9c294);--line:light-dark(#d3e0c8,#253c1b);--pri:light-dark(#3e5b2e,#83a56d);--pri-ink:light-dark(#ffffff,#0e2010);--soft:light-dark(#e5edde,#253c1b);--acc:light-dark(#8a4a2a,#e3d36c);--acc-soft:light-dark(#efe8cf,#2a2c14);--bad:light-dark(#a22f2f,#ef8a8a)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -28,7 +28,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn:hover{filter:brightness(1.08)}
 .btn.ghost{background:transparent;color:var(--pri)}
 .btn.sm{min-height:34px;padding:0 14px;font-size:14px}
-.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:var(--bg)}
 .btn.bad{background:transparent;color:var(--bad);border-color:var(--bad)}
 .proto{background:var(--ink);color:var(--bg);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:8px max(5vw,16px)}
 .proto a{color:inherit;font-weight:700}
@@ -62,7 +62,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .promo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--pri);color:var(--pri-ink);border-radius:20px;padding:24px 28px}
 .promo h3{color:inherit}
 .tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
-.meter{height:14px;border-radius:999px;background:linear-gradient(90deg,#7fb3d5 0 18.5%,#6aa86b 18.5% 50%,#e8b04a 50% 66%,#e8702a 66% 83%,#c4473a 83%);position:relative;margin:28px 0 8px}
+.meter{height:14px;border-radius:999px;background:linear-gradient(90deg,#7fb3d5 0 18.5%,#6aa86b 18.5% 50%,#e8b04a 50% 66%,#d9c24a 66% 83%,#c4473a 83%);position:relative;margin:28px 0 8px}
 .meter i{position:absolute;top:-8px;width:4px;height:30px;background:var(--ink);border-radius:2px;transition:left .3s}
 label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
 input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-size:16px}
@@ -78,7 +78,7 @@ textarea{min-height:80px}
 .foot{background:var(--ink);color:var(--bg)}
 .foot a{color:inherit}
 .ok{border:2px solid var(--pri);border-radius:16px;padding:20px;background:var(--soft)}
-.wa{background:#e7f7dd;color:#1d2b23;border-radius:12px;padding:12px 14px;font-size:15px;white-space:pre-wrap}
+.wa{background:#e7f7dd;color:#0e2010;border-radius:12px;padding:12px 14px;font-size:15px;white-space:pre-wrap}
 /* painel */
 .admin{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
 .side{background:var(--card);border-right:1px solid var(--line);padding:20px 14px}
@@ -86,7 +86,7 @@ textarea{min-height:80px}
 .side a{display:flex;justify-content:space-between;padding:8px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 .side a.logo{display:block}
 .side a.on{background:var(--soft);color:var(--pri)}
-.side a em{font-style:normal;background:var(--acc);color:#fff;border-radius:999px;font-size:12px;padding:0 8px}
+.side a em{font-style:normal;background:var(--acc);color:var(--bg);border-radius:999px;font-size:12px;padding:0 8px}
 .main{padding:24px max(3vw,16px)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:14px;margin-bottom:20px}
 .kpis .card b{display:block;font-family:Fraunces,serif;font-size:28px;white-space:nowrap}
@@ -172,10 +172,10 @@ const pat=id=>S.patients.find(p=>p.id===id);
 const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)};
 
 const ARTS=[
- {id:'prato',cat:'Alimentação saudável',title:'Como montar um prato equilibrado',min:4,color:'#6aa86b',body:['Metade do prato com vegetais variados, de preferência de cores diferentes. Eles trazem fibras, vitaminas e saciedade com poucas calorias.','Um quarto com proteína: carnes magras, ovos, peixe, frango ou leguminosas como feijão, lentilha e grão-de-bico.','O outro quarto com carboidratos, de preferência integrais: arroz integral, batata, mandioca, quinoa.','Uma fonte de gordura boa em pequena quantidade (azeite, abacate, castanhas) completa a refeição.']},
- {id:'agua',cat:'Hábitos',title:'Quanta água beber por dia?',min:3,color:'#7fb3d5',body:['Uma referência prática é cerca de 35 ml por quilo de peso corporal por dia para adultos saudáveis.','Calor, treino e febre aumentam a necessidade. Gestantes e lactantes também precisam de mais.','A cor da urina é um bom sinal: amarelo-claro indica boa hidratação.']},
- {id:'aveia',cat:'Receitas',title:'Panqueca de aveia e banana',min:2,color:'#e8b04a',body:['Ingredientes: 1 banana madura, 1 ovo, 3 colheres de sopa de aveia em flocos e canela a gosto.','Amasse a banana, misture o ovo e a aveia. Doure em frigideira antiaderente, 2 minutos de cada lado.','Rende 2 panquecas. Aproximadamente 250 kcal, 10 g de proteína e 5 g de fibras.']},
- {id:'mitos',cat:'Mitos e verdades',title:'Comer à noite engorda?',min:3,color:'#c4473a',body:['O que pesa mais é o total do dia, não o horário isolado.','Jantares muito pesados atrapalham o sono, e dormir mal aumenta a fome no dia seguinte.','Prefira uma refeição leve até 2 horas antes de deitar.']}
+ {id:'prato',cat:'Alimentação saudável',title:'Como montar um prato equilibrado',min:4,color:'#5b7f49',body:['Metade do prato com vegetais variados, de preferência de cores diferentes. Eles trazem fibras, vitaminas e saciedade com poucas calorias.','Um quarto com proteína: carnes magras, ovos, peixe, frango ou leguminosas como feijão, lentilha e grão-de-bico.','O outro quarto com carboidratos, de preferência integrais: arroz integral, batata, mandioca, quinoa.','Uma fonte de gordura boa em pequena quantidade (azeite, abacate, castanhas) completa a refeição.']},
+ {id:'agua',cat:'Hábitos',title:'Quanta água beber por dia?',min:3,color:'#83a56d',body:['Uma referência prática é cerca de 35 ml por quilo de peso corporal por dia para adultos saudáveis.','Calor, treino e febre aumentam a necessidade. Gestantes e lactantes também precisam de mais.','A cor da urina é um bom sinal: amarelo-claro indica boa hidratação.']},
+ {id:'aveia',cat:'Receitas',title:'Panqueca de aveia e banana',min:2,color:'#3e5b2e',body:['Ingredientes: 1 banana madura, 1 ovo, 3 colheres de sopa de aveia em flocos e canela a gosto.','Amasse a banana, misture o ovo e a aveia. Doure em frigideira antiaderente, 2 minutos de cada lado.','Rende 2 panquecas. Aproximadamente 250 kcal, 10 g de proteína e 5 g de fibras.']},
+ {id:'mitos',cat:'Mitos e verdades',title:'Comer à noite engorda?',min:3,color:'#253c1b',body:['O que pesa mais é o total do dia, não o horário isolado.','Jantares muito pesados atrapalham o sono, e dormir mal aumenta a fome no dia seguinte.','Prefira uma refeição leve até 2 horas antes de deitar.']}
 ];
 
 /* ---------- site público ---------- */
@@ -186,16 +186,16 @@ function footer(){
  return `<footer class="band foot"><div class="wrap grid3"><div><div class="logo" style="color:inherit">Nutri.Clara</div><p class="small">Nutricionista · CRN de exemplo</p></div><div class="small"><b>Atendimento</b><br>Seg a sex, 8h às 18h<br>Rua das Palmeiras, 100, Centro<br>Presencial e online</div><div class="small"><b>Contato</b><br>WhatsApp (47) 99999-0000<br>contato@exemplo.com<br>Instagram @nutriclara<br><a href="#admin">Área administrativa</a></div></div></footer>`;
 }
 const PLATE=`<svg class="plate" viewBox="0 0 400 400" role="img" aria-label="Prato dividido: metade vegetais, um quarto proteína, um quarto carboidratos">
-<circle cx="200" cy="208" r="186" fill="#000" opacity=".08"/><circle cx="200" cy="200" r="186" fill="#fff" stroke="#e3e6df" stroke-width="2"/><circle cx="200" cy="200" r="150" fill="#f6f7f2"/>
-<path d="M200 200 L200 50 A150 150 0 0 0 200 350 Z" fill="#cfe6c4"/>
-<g fill="#4f8f52">${[[150,90],[175,140],[110,155],[165,205],[80,180],[140,225],[175,265],[105,290],[160,315],[80,250],[125,110],[180,180]].map(([x,y],i)=>`<ellipse cx="0" cy="0" rx="17" ry="8" transform="translate(${x} ${y}) rotate(${i*41})" opacity="${i%2?0.85:1}"/>`).join('')}</g>
-<g>${[[120,120,'#e8702a'],[95,200,'#c4473a'],[130,270,'#e8702a'],[150,175,'#c4473a'],[110,240,'#f2c14e']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="13" fill="${c}"/><circle cx="${x-4}" cy="${y-4}" r="4" fill="#fff" opacity=".45"/>`).join('')}</g>
-<path d="M200 200 L200 50 A150 150 0 0 1 350 200 Z" fill="#f3e3c6"/>
+<circle cx="200" cy="208" r="186" fill="#000" opacity=".08"/><circle cx="200" cy="200" r="186" fill="#fff" stroke="#e3e6df" stroke-width="2"/><circle cx="200" cy="200" r="150" fill="#eef3e8"/>
+<path d="M200 200 L200 50 A150 150 0 0 0 200 350 Z" fill="#c9dbb8"/>
+<g fill="#5b7f49">${[[150,90],[175,140],[110,155],[165,205],[80,180],[140,225],[175,265],[105,290],[160,315],[80,250],[125,110],[180,180]].map(([x,y],i)=>`<ellipse cx="0" cy="0" rx="17" ry="8" transform="translate(${x} ${y}) rotate(${i*41})" opacity="${i%2?0.85:1}"/>`).join('')}</g>
+<g>${[[120,120,'#d9c24a'],[95,200,'#c4473a'],[130,270,'#d9c24a'],[150,175,'#c4473a'],[110,240,'#f2c14e']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="13" fill="${c}"/><circle cx="${x-4}" cy="${y-4}" r="4" fill="#fff" opacity=".45"/>`).join('')}</g>
+<path d="M200 200 L200 50 A150 150 0 0 1 350 200 Z" fill="#efe7c4"/>
 <g fill="#fffaf0" stroke="#e2cfa8">${[...Array(22)].map((_,i)=>`<ellipse cx="${232+(i*37)%100}" cy="${90+(i*53)%95}" rx="7" ry="3.5" transform="rotate(${i*29} ${232+(i*37)%100} ${90+(i*53)%95})"/>`).join('')}</g>
-<path d="M200 200 L350 200 A150 150 0 0 1 200 350 Z" fill="#f1d3c2"/>
+<path d="M200 200 L350 200 A150 150 0 0 1 200 350 Z" fill="#e9d6c8"/>
 <path d="M232 236 q40 -22 90 6 q-6 44 -52 56 q-44 -10 -38 -62z" fill="#b5653f"/><path d="M246 248 q30 -12 62 4" stroke="#8c4a2c" stroke-width="4" fill="none"/><path d="M244 266 q30 -10 58 6" stroke="#8c4a2c" stroke-width="4" fill="none"/>
 <line x1="200" y1="50" x2="200" y2="350" stroke="#fff" stroke-width="4"/><line x1="200" y1="200" x2="350" y2="200" stroke="#fff" stroke-width="4"/>
-<g font-family="Nunito Sans,sans-serif" font-size="15" font-weight="700" fill="#1d2b23" style="paint-order:stroke;stroke:#fff;stroke-width:4px"><text x="110" y="335" text-anchor="middle">Vegetais ½</text><text x="285" y="72" text-anchor="middle">Grãos ¼</text><text x="285" y="338" text-anchor="middle">Proteína ¼</text></g></svg>`;
+<g font-family="Nunito Sans,sans-serif" font-size="15" font-weight="700" fill="#0e2010" style="paint-order:stroke;stroke:#fff;stroke-width:4px"><text x="110" y="335" text-anchor="middle">Vegetais ½</text><text x="285" y="72" text-anchor="middle">Grãos ¼</text><text x="285" y="338" text-anchor="middle">Proteína ¼</text></g></svg>`;
 
 function home(){
  const promo=S.promos.find(p=>p.on);

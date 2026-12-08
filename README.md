@@ -15,3 +15,7 @@ Site institucional, agendamento online e painel administrativo para uma nutricio
 ## Próximo passo
 
 Fase 1: trazer o código do `clinica-aurea` para este repositório, trocar identidade visual e textos, e adaptar serviços, agendamento (presencial/online), pacientes e financeiro.
+
+## Paleta de cores (definida em 07/12/2026)
+
+Tons de abacate: `#0E2010` (texto e fundos escuros), `#253C1B`, `#3E5B2E` (cor principal, botões), `#5B7F49`, `#83A56D` (principal no modo escuro), `#E5EDDE` (fundos suaves). Acento: marrom do caroço `#8A4A2A`.
