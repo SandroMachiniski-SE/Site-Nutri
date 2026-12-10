@@ -13,6 +13,7 @@ Legenda: (Áurea) = já existe no clinica-aurea; (novo) = criar.
 - **Pacientes:** cadastro e histórico (Áurea); prontuário/anamnese, antropometria com gráfico, plano alimentar em PDF, importar/exportar Excel, registro de acesso LGPD (novo).
 - **Caixa:** financeiro, contas recorrentes, dashboard, relatórios CSV, estoque e permutas opcionais (Áurea); recibo para reembolso (novo).
 - **Site:** editor visual, textos e fotos, promoções, carrossel, serviços, avaliações, menu, aparência (Áurea); artigos, receitas e materiais (novo).
+- **Editor visual completo (decidido em 09/12/2026):** a administradora muda todo o front sem programador: edita textos clicando direto na prévia, troca fotos, reordena, oculta ou mostra seções, escolhe o modelo de cada parte, fontes e paletas por zona (corpo, topo, rodapé), edita menu e rodapé, com prévia de computador e celular, desfazer, refazer e restaurar o original (Áurea, adaptado).
 - **Configurações:** dados do consultório, conta e usuários (Áurea); perfil secretária sem acesso ao prontuário (novo).
 
 ## Fases
